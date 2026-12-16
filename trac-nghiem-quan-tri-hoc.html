@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thi trắc nghiệm Quản trị học</title>
+<meta name="claude:search" content="Trang thi trắc nghiệm trực tuyến môn Quản trị học. Làm bài trong 60 phút với câu hỏi và đáp án được đảo ngẫu nhiên, nộp bài để xem điểm và xem lại từng câu, đáp án đúng tô xanh, câu chọn sai tô đỏ. Giống một bài thi thử hoặc ôn tập trắc nghiệm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7fb;--surface:#fff;--ink:#1c2233;--muted:#5d667d;--line:#d9ddea;--accent:#2b4ea2;--accent-ink:#fff;--ok:#157347;--ok-bg:#dff3e7;--bad:#b42318;--bad-bg:#fbe3e0;--sel:#e4eafb;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media not all{:root:not([data-theme="light"]){--bg:#12151f;--surface:#1b2030;--ink:#e8ebf5;--muted:#9aa3bb;--line:#2e3550;--accent:#8fb0ff;--accent-ink:#0f1630;--ok:#6fd49a;--ok-bg:#16382a;--bad:#ff9a8f;--bad-bg:#42201d;--sel:#26304f;color-scheme:dark}}
+:root[data-theme="never"]{--bg:#12151f;--surface:#1b2030;--ink:#e8ebf5;--muted:#9aa3bb;--line:#2e3550;--accent:#8fb0ff;--accent-ink:#0f1630;--ok:#6fd49a;--ok-bg:#16382a;--bad:#ff9a8f;--bad-bg:#42201d;--sel:#26304f;color-scheme:dark}
+html{height:100%;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:10}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 56px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:10px 20px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.intro{padding-top:12vh}
+.intro h1{font-size:clamp(26px,6vw,38px);line-height:1.2;margin:0 0 12px}
+.intro p{color:var(--muted);margin:0 0 8px}
+.facts{display:flex;gap:28px;margin:24px 0 28px;flex-wrap:wrap}
+.facts b{display:block;font-size:28px;line-height:1.1}
+.facts span{color:var(--muted);font-size:14px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--surface);border-bottom:1px solid var(--line);margin:0 -16px 16px;padding:10px 16px;display:flex;align-items:center;gap:14px}
+.bar .t{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;min-width:76px}
+.bar .t.low{color:var(--bad)}
+.bar .p{color:var(--muted);font-size:14px;flex:1;min-width:0}
+.bar .btn{padding:8px 12px;white-space:nowrap}
+details.nav{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:16px}
+details.nav summary{padding:10px 14px;cursor:pointer;font-weight:500}
+.grid{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px 14px}
+.grid button{width:38px;height:34px;border-radius:6px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-variant-numeric:tabular-nums}
+.grid button.done{background:var(--sel);border-color:var(--accent)}
+.grid button.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.grid button.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.grid button.skip{background:var(--bad-bg);border-style:dashed;border-color:var(--bad)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 16px 12px;margin-bottom:14px}
+.card h2{font-size:16px;line-height:1.5;margin:0 0 12px;font-weight:700}
+.card h2 small{display:block;color:var(--muted);font-weight:500;font-size:13px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;align-items:flex-start}
+.opt i{font-style:normal;font-weight:700;color:var(--muted);min-width:18px}
+.opt.sel{background:var(--sel);border-color:var(--accent)}
+.opt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.opt.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.opt.ok i,.opt.bad i{color:inherit}
+.opt:disabled{cursor:default;opacity:1}
+.tag{font-size:13px;font-weight:500;margin:2px 0 6px}
+.tag.ok{color:var(--ok)}.tag.bad{color:var(--bad)}
+.score{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin:8px 0 16px}
+.score .big{font-size:48px;font-weight:700;line-height:1.1}
+.score .big small{font-size:20px;color:var(--muted);font-weight:500}
+.score p{margin:6px 0;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.chk{display:flex;gap:8px;align-items:center;margin-bottom:14px;color:var(--muted)}
+select{font:inherit;padding:6px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.pick{margin:0 0 20px}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:20px;max-width:360px}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog p{margin:0 0 14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section id="intro" class="intro">
+<h1>Thi trắc nghiệm Quản trị học</h1>
+<p>Thi thử: tối đa 40 câu trong 30 phút, câu hỏi và đáp án đảo ngẫu nhiên, hết giờ tự nộp bài.</p>
+<p>Tự học: toàn bộ câu hỏi theo đúng thứ tự trong file, không đảo, không tính giờ, chọn xong hiện đáp án ngay.</p><p>Ôn tập: xem toàn bộ câu hỏi kèm đáp án đúng, không làm bài.</p>
+<div class="facts"><div><b id="nq"></b><span>câu trong ngân hàng</span></div><div><b>30</b><span>phút</span></div></div>
+<label class="chk pick"><span>Số câu đề thi thử:</span><select id="count"></select></label>
+<div class="row" style="margin-top:0"><button class="btn" id="start">Thi thử (30 phút)</button><button class="btn ghost" id="study">Tự học (không tính giờ)</button><button class="btn ghost" id="review">Ôn tập (xem đáp án)</button></div>
+</section>
+<section id="exam" hidden>
+<div class="bar"><div class="t" id="clock">30:00</div><div class="p" id="prog"></div><button class="btn" id="submit">Nộp bài</button><button class="btn ghost" data-home id="homeBtn" hidden>Trang đầu</button></div>
+<div id="result" hidden></div>
+<details class="nav" id="navbox"><summary>Bảng câu hỏi</summary><div class="grid" id="grid"></div></details>
+<label class="chk" id="wrongOnly" hidden><input type="checkbox" id="onlyWrong"> Chỉ hiện câu sai và câu bỏ trống</label>
+<div id="list"></div>
+</section>
+</div>
+<dialog id="dlg"><p id="dmsg"></p><div class="row" style="margin-top:0"><button class="btn" id="dyes">Nộp bài</button><button class="btn ghost" id="dno">Làm tiếp</button></div></dialog>
+<script>
+const Q=[{"n": "1", "q": "Tổ chức được định nghĩa là gì?", "o": ["Một nhóm người cùng làm việc không có mục đích chung.", "Tập hợp của nhiều người (từ 2 người trở lên) làm việc vì mục đích chung trong cơ cấu ổn định.", "Một nhóm người làm việc hướng tới mục tiêu cá nhân.", "Một hệ thống chỉ tồn tại để phản hồi môi trường."], "a": 1, "fixed": false}, {"n": "2", "q": "Phương án nào nêu đầy đủ nhất đặc điểm của quản lý", "o": ["Quản lý vừa là một khoa học vừa là một nghệ thuật.", "Quản lý là một khoa học là chính, còn là một nghệ thuật chỉ là phụ.", "Quản lý vừa là một khoa học vừa là một nghệ thuật và là một nghề.", "Quản lý là một quá trình nhằm hoàn thành các hoạt động một cách hữu hiệu với con người và thông qua con người..."], "a": 2, "fixed": false}, {"n": "3", "q": "Điền vào chỗ trống: “Phương pháp hành chính là sự tác động ... lên những người thừa hành dưới quyền bằng các quyết định dứt khoát, mang tính ..., nếu vi phạm sẽ bị xử lý”.", "o": ["... gián tiếp ... bắt buộc ...", "... gián tiếp ... tự nguyện ...", "... trực tiếp ... bắt buộc ...", "... trực tiếp ... tự nguyện ..."], "a": 2, "fixed": false}, {"n": "4", "q": "Để giảm lãng phí vật tư, doanh nghiệp thưởng cho các đội đạt định mức và tổ chức trao đổi để công nhân hiểu tác động của lãng phí. Hai biện pháp trên lần lượt thuộc phương pháp quản lý nào?", "o": ["Hành chính và kinh tế.", "Tâm lý, giáo dục và hành chính.", "Kinh tế và tâm lý, giáo dục.", "Kinh tế và hành chính."], "a": 2, "fixed": false}, {"n": "5", "q": "Môi trường của một tổ chức có tác động", "o": ["Tích cực đến tổ chức một cách trực tiếp và gián tiếp.", "Tiêu cực đến tổ chức một cách gián tiếp.", "Tích cực và tiêu cực đến tổ chức một cách trực tiếp và gián tiếp.", "Tích cực và tiêu cực đến tổ chức một cách trực tiếp."], "a": 2, "fixed": false}, {"n": "6", "q": "Trong hệ thống mở, yếu tố nào quyết định khả năng duy trì sự tồn tại của tổ chức?", "o": ["Tài chính nội bộ ổn định.", "Khả năng thích ứng với các thay đổi của môi trường.", "Bộ máy nhân sự đông đảo.", "Lịch sử hình thành lâu đời."], "a": 1, "fixed": false}, {"n": "7", "q": "Đâu là đặc điểm của tổ chức?", "o": ["Mọi tổ chức đều hoạt động vì mục tiêu chung", "Mọi tổ chức đều hoạt động trong một cơ cấu tổ chức thường xuyên thay đổi", "Mọi tổ chức đều là hệ thống kín", "Mọi tổ chức đều tự phát triển dù có được quản lý hay không"], "a": 0, "fixed": false}, {"n": "8", "q": "Một doanh nghiệp xây dựng nhận được phản ánh của chủ đầu tư về chất lượng bàn giao. Doanh nghiệp dùng thông tin này để điều chỉnh quy trình nghiệm thu nội bộ. Theo cách tiếp cận tổ chức là một hệ thống mở, phản ánh của chủ đầu tư có vai trò gì?", "o": ["Thông tin phản hồi từ môi trường giúp tổ chức điều chỉnh hoạt động.", "Nguồn lực đầu vào phục vụ trực tiếp cho thi công.", "Kết quả đầu ra mà doanh nghiệp cung cấp cho khách hàng.", "Một khâu trong quá trình chuyển đổi nguồn lực thành sản phẩm."], "a": 0, "fixed": false}, {"n": "9", "q": "Nếu một tổ chức có mục tiêu rõ ràng nhưng các bộ phận hoạt động rời rạc, chồng chéo nhiệm vụ và thiếu phối hợp thì tổ chức đang yếu chủ yếu ở chức năng nào?", "o": ["Chức năng tổ chức.", "Chức năng định hướng và kế hoạch hóa", "Chức năng lãnh đạo, kích thích động viên", "Chức năng kiểm soát"], "a": 0, "fixed": false}, {"n": "10", "q": "Nhà quản lý cấp cơ sở chủ yếu thực hiện nhiệm vụ nào sau đây?", "o": ["Điều hành trực tiếp công việc hằng ngày của nhân viên và giám sát việc thực hiện nhiệm vụ.", "Xây dựng chiến lược phát triển dài hạn của tổ chức.", "Quyết định cơ cấu tổ chức và chính sách phát triển toàn tổ chức.", "Xây dựng mục tiêu chiến lược và phân bổ nguồn lực cho toàn doanh nghiệp."], "a": 0, "fixed": false}, {"n": "11", "q": "Theo ma trận chiến lược tăng trưởng - thị phần (BCG) điều nào dưới đây là đúng", "o": ["Loại sản phẩm thuộc dạng “Ngôi sao” nếu tốc độ tăng trưởng thị phần ở mức cao và thị phần của tổ chức ở mức cao", "Loại sản phẩm thuộc dạng “Nghi vấn” nếu tốc độ tăng trưởng thị phần ở mức thấp và thị phần của tổ chức ở mức cao", "Loại sản phẩm thuộc dạng “Bò sữa” nếu tốc độ tăng trưởng thị phần ở mức cao và thị phần của tổ chức ở mức cao", "Loại sản phẩm thuộc dạng “Con chó” nếu tốc độ tăng trưởng thị phần ở mức cao và thị phần của tổ chức ở mức thấp"], "a": 0, "fixed": false}, {"n": "12", "q": "Trong phân tích SWOT, yếu tố nào sau đây thuộc về “Cơ hội” (Opportunities)?", "o": ["Đối thủ cạnh tranh mạnh hơn trên thị trường.", "Doanh nghiệp có đội ngũ nhân sự giỏi.", "Sự thay đổi trong quy định pháp luật có lợi cho doanh nghiệp.", "Thiếu nguồn lực tài chính."], "a": 2, "fixed": false}, {"n": "13", "q": "Mô hình “Năm lực cạnh tranh” của M.Porter là mô hình dùng để phân tích ... ?", "o": ["Môi trường vi mô của tổ chức", "Môi trường vĩ mô của tổ chức", "Thực lực của tổ chức", "Mục tiêu của tổ chức"], "a": 0, "fixed": false}, {"n": "14", "q": "Mục tiêu quản lý được thể hiện một cách khoa học và chính xác nhất là:", "o": ["Những mong muốn chủ quan của một tổ chức.", "Kết quả nâng cao tiềm lực của một tổ chức.", "Trạng thái mong đợi có thể đạt được tại một thời điểm nào đó trong tương lai của một tổ chức.", "Các chỉ tiêu hiệu quả kinh tế của một tổ chức."], "a": 2, "fixed": false}, {"n": "15", "q": "Theo chức năng định hướng và kế hoạch hóa, nội dung nào dưới đây được sử dụng để hướng dẫn việc ra quyết định trong những tình huống lặp đi lặp lại?", "o": ["Quy tắc", "Thủ tục", "Chương trình", "Chính sách"], "a": 3, "fixed": false}, {"n": "16", "q": "Trong quy trình xác định mục tiêu của tổ chức, sau bước xây dựng các phương án, bước tiếp theo là:", "o": ["Quyết định kế hoạch", "Phân tích môi trường và năng lực của tổ chức", "Xây dựng mục tiêu cụ thể", "Đánh giá và lựa chọn phương án tối ưu"], "a": 3, "fixed": false}, {"n": "17", "q": "Đâu là các yêu cầu thiết kế cơ cấu tổ chức", "o": ["Cơ cấu phải gắn với mục tiêu; Tính tối ưu", "Thống nhất chỉ huy ; Tính tin cậy cao", "Tính kinh tế; Tính linh hoạt", "Cả 3 ý trên."], "a": 3, "fixed": true}, {"n": "18", "q": "Tầm hạn kiểm soát trong công tác tổ chức là gì", "o": ["Tầm hạn kiểm soát là số cấp quản lý trong cơ cấu tổ chức.", "Tầm hạn kiểm soát là số người (hoặc số bộ phận) cấp dưới chịu sự điều khiển công tác của một người cấp trên.", "Tầm hạn kiểm soát là số nhiệm vụ được giao cho một nhà quản lý.", "Tầm hạn kiểm soát là số nhà quản lý cùng cấp trong tổ chức."], "a": 1, "fixed": false}, {"n": "19", "q": "Trong một doanh nghiệp, khi các phòng ban chức năng được phép ra mệnh lệnh đối với các cơ sở sản xuất, đó là doanh nghiệp đã áp dụng cơ cấu tổ chức bộ máy quản lý:", "o": ["Kiểu cơ cấu trực tuyến – chức năng.", "Kiểu cơ cấu chức năng.", "Kiểu cơ cấu trực tuyến.", "Không phải ý nào trong các ý trên"], "a": 1, "fixed": true}, {"n": "20", "q": "Ở một doanh nghiệp, khi bên cạnh thủ trưởng của mỗi cấp quản lý chỉ có một nhóm cán bộ tham mưu giúp việc và không tổ chức ra các phòng ban chức năng, như vậy là đã áp dụng:", "o": ["Kiểu cơ cấu chức năng", "Kiểu cơ cấu ma trận", "Kiểu cơ cấu trực tuyến – chức năng", "Kiểu cơ cấu trực tuyến – tham mưu."], "a": 3, "fixed": false}, {"n": "21", "q": "Ở một doanh nghiệp xây dựng, chủ nhiệm dự án giao việc và điều phối tiến độ cho các kỹ sư được cử từ nhiều phòng. Các kỹ sư vẫn báo cáo trưởng phòng về chuyên môn và chịu đánh giá chuyên môn của trưởng phòng. Cơ cấu nào phù hợp nhất với tình huống này?", "o": ["Cơ cấu ma trận.", "Cơ cấu trực tuyến.", "Cơ cấu trực tuyến – tham mưu.", "Cơ cấu trực tuyến – chức năng theo nguyên tắc mỗi kỹ sư chỉ nhận chỉ đạo từ một cấp trên trực tiếp."], "a": 0, "fixed": false}, {"n": "22", "q": "Ủy quyền trong quản lý được hiểu là:", "o": ["Giao cho cấp dưới một phần quyền hạn để thực hiện nhiệm vụ nhưng người ủy quyền vẫn chịu trách nhiệm cuối cùng.", "Chuyển giao toàn bộ quyền hạn và trách nhiệm cho cấp dưới.", "Chỉ giao nhiệm vụ cho cấp dưới mà không giao quyền hạn.", "Chuyển toàn bộ quyền ra quyết định cho cấp dưới."], "a": 0, "fixed": false}, {"n": "23", "q": "Đâu là vị trí nhà lãnh đạo", "o": ["Xét về mặt tổ chức lao động, họ là cầu nối các yếu tố bên ngoài và bên trong của tổ chức.", "Xét về mặt lợi ích: Họ là cầu nối giữa các loại lợi ích của xã hội: lợi ích các thành viên trong tổ chức, cá nhân và tập thể...", "Xét về mặt nhận thức và vận dụng quy luật, họ là những người trực tiếp nhận thức các quy luật để đề ra các quyết định cho tổ chức.", "Cả 3 ý trên."], "a": 3, "fixed": true}, {"n": "24", "q": "Các loại phong cách lãnh đạo có thể được phân loại theo:", "o": ["Mức độ từ dân chủ đến độc đoán hoặc theo mức độ hướng vào công việc và hướng vào con người.", "Mức độ từ dân chủ đến độc đoán", "Mức độ hướng vào công việc và hướng vào con người.", "Không phải các đáp án được nêu."], "a": 0, "fixed": true}, {"n": "25", "q": "Đâu không phải là nội dung của chức năng lãnh đạo", "o": ["Xây dựng các chiến lược (các con đường đi): là phương thức mà tổ chức sử dụng để định hướng các hoạt động trong tương lai.", "Hiểu rõ con người trong tổ chức: đây là nội dung đầu tiên hết sức quan trọng mà người lãnh đạo phải nắm vững để đưa ra quyết định và lựa chọn đúng phương pháp lãnh đạo", "Xây dựng nhóm làm việc: trong điều kiện hoạt động với quy mô đông người, việc phân cấp và phân công quản lý là một yếu tố khách quan, đây là nguyên tắc chuyên môn hóa trong quản lý.", "Giao tiếp và đàm phán: là quá trình tiếp xúc và làm việc với con người thông qua hoạt động giao tiếp và đàm phán."], "a": 0, "fixed": false}, {"n": "26", "q": "Điều nào đúng khi nói về học thuyết E.R.G của Clayton Alderfer", "o": ["Con người cùng một lúc theo đuổi việc thỏa mãn tất cả các nhu cầu tồn tại, nhu cầu quan hệ, nhu cầu phát triển", "Con người theo đuổi nhu cầu tồn tại đầu tiên khi đã thỏa mãn mới theo đuổi nhu cầu quan hệ thỏa mãn rồi mới đến nhu cầu phát triển.", "Con người theo đuổi nhu cầu tồn tại đầu tiên khi đã thỏa mãn mới theo đuổi nhu cầu phát triển thỏa mãn rồi mới đến nhu cầu quan hệ.", "Con người không thể cùng một lúc theo đuổi việc thỏa mãn tất cả các nhu cầu tồn tại, nhu cầu quan hệ, nhu cầu phát triển"], "a": 0, "fixed": true}, {"n": "27", "q": "Đâu là khái niệm về phong cách lãnh đạo", "o": ["là phương thức, cách thức, các thói quen, các cách cư xử đặc trưng mà nhà lãnh đạo, quản lý thường xuyên sử dụng cho công việc.", "là mức độ hiệu quả sự tác động của cán bộ lãnh đạo đối với người khác", "là việc sắp xếp, sử dụng có hiệu quả thời gian làm việc của người lãnh đạo", "là một nghệ thuật tác động vào con người sao cho họ không những chỉ tuân thủ các mệnh lệnh mà còn tự nguyện hăng hái làm việc"], "a": 0, "fixed": false}, {"n": "28", "q": "Một đội thi công có đủ nhân lực và đã được giao nhiệm vụ rõ ràng, nhưng chưa đồng thuận về cách phối hợp. Hành động nào thể hiện trực tiếp nhất chức năng lãnh đạo để xử lý tình huống?", "o": ["Cập nhật các mốc tiến độ trong kế hoạch tuần.", "Điều chỉnh sơ đồ phân quyền giữa các tổ thi công.", "Đo mức độ hoàn thành của từng tổ so với kế hoạch.", "Trao đổi để tháo gỡ bất đồng và vận động các tổ cam kết phối hợp."], "a": 3, "fixed": false}, {"n": "29", "q": "Điều nào dưới đây đúng khi xác định mục tiêu và nội dung kiểm soát trong quy trình kiểm soát", "o": ["Cần tập trung kiểm soát những khu vực thiết yếu của tổ chức", "Cần tập trung kiểm soát những khu vực ít gây tổn hại nhất của tổ chức", "Cần tập trung kiểm soát những khu vực gây ảnh hưởng ít nhất đến kết quả cuối cùng của tổ chức", "Tất cả các ý trên đều đúng"], "a": 0, "fixed": true}, {"n": "30", "q": "Đâu không phải là phương pháp kiểm soát chia theo quá trình hành động", "o": ["Kiểm soát toàn bộ", "Kiểm soát trước hoạt động", "Kiểm soát phòng chặn", "Kiểm duyệt"], "a": 0, "fixed": false}, {"n": "31", "q": "Phương pháp nào dưới đây là phương pháp kiểm soát chia theo mối quan hệ giữa đối tượng và chủ thể cuộc kiểm soát", "o": ["Tự kiểm soát", "Kiểm soát trước hoạt động", "Kiểm soát bộ phận", "Kiểm soát liên tục"], "a": 0, "fixed": false}, {"n": "32", "q": "Đâu là khái niệm đúng nhất về chức năng kiểm soát", "o": ["Kiểm soát là chức năng quan trọng của nhà quản lý nhằm thu thập thông tin về các quá trình, hiện tượng đang diễn ra trong tổ chức.", "Kiểm soát là một quy trình giám sát các hoạt động để đảm bảo các hoạt động này được thực hiện theo kế hoạch và chỉnh sửa các sai lệch quan trọng.", "Kiểm soát là quá trình xem xét, đo lường và chấn chỉnh (nếu có sai lệch xấu) việc thực hiện nhằm đảm bảo cho các mục tiêu, kế hoạch của tổ chức được hoàn thành một cách hiệu quả.", "Cả ba ý trên"], "a": 2, "fixed": true}, {"n": "33", "q": "Công việc nào dưới đây nằm trong quy trình kiểm soát", "o": ["Đo lường và đánh giá sự thực hiện", "Xây dựng nhóm làm việc", "Giao tiếp và đàm phán", "Xác định các mối liên hệ giữa các khâu, các cấp và các thiết chế của cơ cấu tổ chức"], "a": 0, "fixed": false}, {"n": "34", "q": "Đâu không phải là nguyên tắc khi điều chỉnh các hoạt động trong quy trình kiểm soát", "o": ["Có sự tham gia rộng rãi của những người thực hiện", "Điều chỉnh đúng mức độ, tránh tùy tiện, tránh gây tác dụng xấu", "Phải tính tới hậu quả sau khi điều chỉnh", "Tùy điều kiện mà kết hợp các phương pháp điều chỉnh cho hợp lý"], "a": 0, "fixed": false}, {"n": "35", "q": "Đâu là thông tin phân loại theo nguồn gốc", "o": ["Thông tin từ người ra quyết định", "Thông tin toàn diện", "Thông tin tuyệt mật", "Thông tin sơ cấp"], "a": 0, "fixed": false}, {"n": "36", "q": "Giám đốc ban hành chỉ thị chỉ đề cập tiến độ, không đề cập chi phí hay chất lượng. Theo phân loại thông tin quản lý, chỉ thị này được xếp như thế nào theo nguồn gốc và theo phạm vi?", "o": ["Từ người ra quyết định, từng mặt.", "Từ người ra quyết định, toàn diện.", "Từ kết quả, từng mặt.", "Từ kết quả, toàn diện."], "a": 0, "fixed": false}, {"n": "37", "q": "Ưu điểm ra quyết định theo nhóm là:", "o": ["Cung cấp nhiều thông tin hoàn chỉnh hơn; Sản sinh nhiều phương án.", "Làm tăng sự chấp nhận một giải pháp;", "Làm tăng sự chính danh.", "Cả 3 ý trên."], "a": 3, "fixed": true}, {"n": "38", "q": "Đâu là vai trò của quyết định trong chức năng định hướng và kế hoạch hóa", "o": ["Xác định mục tiêu dài hạn của tổ chức", "Xác định mức độ tập trung hóa của tổ chức", "Xác định phong cách quản lí nào hữu hiệu nhất trong một tình huống cụ thể", "Xác định tổ chức hệ thống thông tin quản lý như thế nào"], "a": 0, "fixed": false}, {"n": "39", "q": "Đâu là nhược điểm của kiểu ra quyết định do một cá nhân thực hiện", "o": ["Quyết định thiếu chính xác do cung cấp thông tin thiếu hoàn chỉnh", "Sự khống chế của thiểu số", "Áp lực quy phục", "Trách nhiệm lộn xộn."], "a": 0, "fixed": false}, {"n": "40", "q": "Đâu không phải là yêu cầu với quyết định trong quản lý", "o": ["Tính kích thích, động viên", "Tính hệ thống", "Tính tối ưu", "Tính linh hoạt"], "a": 0, "fixed": false}];
+const TOTAL=30*60;
+const $=s=>document.querySelector(s);
+const L="ABCD";
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let exam=[],ans=[],left=TOTAL,timer=null,done=false,study=false,review=false,homeAsk=false;
+$("#nq").textContent=Q.length;
+[20,30,40].filter((v,i,a)=>v<=Q.length&&a.indexOf(v)===i).forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v===Q.length?"Tất cả ("+v+" câu)":v+" câu";if(v===40)o.selected=true;$("#count").appendChild(o)});
+function build(){
+  exam=(study?Q.slice():shuffle(Q).slice(0,+$("#count").value)).map(q=>{const idx=(study||q.fixed)?[0,1,2,3]:shuffle([0,1,2,3]);return{q:q.q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a),n:q.n}});
+  ans=exam.map(()=>-1);
+}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+function render(){
+  $("#grid").innerHTML=exam.map((_,i)=>`<button data-go="${i}" id="g${i}">${i+1}</button>`).join("");
+  $("#list").innerHTML=exam.map((e,i)=>`<article class="card" id="c${i}"><h2>Câu ${study?e.n:i+1}. ${esc(e.q)}</h2><div id="tag${i}"></div>${e.o.map((t,k)=>`<button class="opt" data-q="${i}" data-o="${k}"><i>${L[k]}.</i><span>${esc(t)}</span></button>`).join("")}</article>`).join("");
+  progress();
+}
+function progress(){
+  const n=ans.filter(x=>x>=0).length;
+  $("#prog").textContent=`Đã làm ${n}/${exam.length} câu`;
+  ans.forEach((a,i)=>$("#g"+i).classList.toggle("done",a>=0));
+}
+function start(s){study=!!s;review=s==="review";
+  build();done=false;left=TOTAL;
+  $("#intro").hidden=true;$("#exam").hidden=false;$("#result").hidden=true;$("#wrongOnly").hidden=true;$("#submit").hidden=false;
+  $("#onlyWrong").checked=false;
+  render();tickUi();$("#clock").hidden=study;$("#submit").textContent=study?"Kết thúc":"Nộp bài";$("#navbox").hidden=review;$("#homeBtn").hidden=false;
+  if(review){exam.forEach((e,i)=>{ans[i]=e.a;reveal(i);$("#tag"+i).innerHTML='<p class="tag ok">Đáp án đúng: '+L[e.a]+'</p>'});$("#submit").hidden=true;$("#prog").textContent="Ôn tập: "+exam.length+" câu kèm đáp án"}
+  clearInterval(timer);
+  const end=Date.now()+TOTAL*1000;
+  if(!study)timer=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));tickUi();if(left<=0)finish()},500);
+  window.scrollTo(0,0);
+}
+function tickUi(){const c=$("#clock");c.textContent=fmt(left);c.classList.toggle("low",left<=300&&!done)}
+function goHome(){clearInterval(timer);$("#exam").hidden=true;$("#intro").hidden=false;window.scrollTo(0,0)}
+function reveal(i){const e=exam[i],a=ans[i];
+  $("#c"+i).querySelectorAll(".opt").forEach((b,k)=>{b.disabled=true;b.classList.remove("sel");if(k===e.a)b.classList.add("ok");else if(k===a)b.classList.add("bad")});
+  $("#tag"+i).innerHTML=a===e.a?'<p class="tag ok">Đúng</p>':`<p class="tag bad">Sai. Đáp án đúng là ${L[e.a]}.</p>`;
+  $("#g"+i).classList.add(a===e.a?"ok":"bad")}
+function finish(){
+  if(done)return;done=true;clearInterval(timer);
+  let ok=0,skip=0;
+  exam.forEach((e,i)=>{
+    const a=ans[i],r=a<0?"skip":a===e.a?"ok":"bad";
+    if(r==="ok")ok++;if(r==="skip")skip++;
+    const card=$("#c"+i);card.dataset.r=r;
+    card.querySelectorAll(".opt").forEach((b,k)=>{b.disabled=true;b.classList.remove("sel");if(k===e.a)b.classList.add("ok");else if(k===a)b.classList.add("bad")});
+    $("#tag"+i).innerHTML=r==="ok"?'<p class="tag ok">Đúng</p>':r==="bad"?`<p class="tag bad">Sai. Đáp án đúng là ${L[e.a]}.</p>`:`<p class="tag bad">Chưa trả lời. Đáp án đúng là ${L[e.a]}.</p>`;
+    $("#g"+i).className=r;
+  });
+  const bad=exam.length-ok-skip,pt=(ok/exam.length*10).toFixed(2).replace(".",",");
+  const used=TOTAL-left;
+  $("#result").innerHTML=`<div class="score"><div class="big">${pt}<small> / 10 điểm</small></div><p>Đúng ${ok} câu, sai ${bad} câu, bỏ trống ${skip} câu (tổng ${exam.length} câu).</p>${study?"":"<p>Thời gian làm bài: "+fmt(used)+".</p>"}<div class="row"><button class="btn" id="again">Làm lại đề mới</button><button class="btn ghost" data-home>Về trang đầu</button></div></div>`;
+  $("#result").hidden=false;$("#wrongOnly").hidden=false;$("#submit").hidden=true;$("#navbox").open=true;
+  $("#prog").textContent=`${ok}/${exam.length} câu đúng`;
+  window.scrollTo(0,0);
+}
+function filter(){const on=$("#onlyWrong").checked;document.querySelectorAll(".card").forEach(c=>c.hidden=on&&c.dataset.r==="ok")}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,input");if(!t)return;
+  if(t.dataset.home!==undefined){if(!done&&!review&&ans.some(x=>x>=0)){homeAsk=true;$("#dmsg").textContent="Thoát về trang đầu sẽ mất bài đang làm. Thoát?";$("#dyes").textContent="Thoát";$("#dno").textContent="Ở lại";$("#dlg").showModal();return}return goHome()}if(t.id==="review")return start("review");if(t.id==="start")return start(false);if(t.id==="study")return start(true);if(t.id==="again")return start(study);
+  if(t.id==="submit"){homeAsk=false;$("#dyes").textContent="Nộp bài";$("#dno").textContent="Làm tiếp";const n=ans.filter(x=>x<0).length;$("#dmsg").textContent=n?`Bạn còn ${n} câu chưa trả lời. Nộp bài bây giờ?`:"Bạn đã trả lời hết các câu. Nộp bài?";$("#dlg").showModal();return}
+  if(t.id==="dyes"){$("#dlg").close();if(homeAsk){homeAsk=false;return goHome()}return finish()}
+  if(t.id==="dno"){homeAsk=false;$("#dlg").close();return}
+  if(t.id==="onlyWrong")return filter();
+  if(t.dataset.go!==undefined){const c=$("#c"+t.dataset.go);if(!c.hidden)c.scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(t.classList.contains("opt")&&!done){
+    const i=+t.dataset.q,k=+t.dataset.o;if(study&&ans[i]>=0)return;ans[i]=k;if(study){reveal(i);progress();return}
+    t.parentElement.querySelectorAll(".opt").forEach(b=>b.classList.toggle("sel",+b.dataset.o===k));
+    progress();
+  }
+});
+</script>
+</body>
+</html>
